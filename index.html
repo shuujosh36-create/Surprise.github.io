@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Girly Website</title>
+
+  <!-- LINK TO CSS -->
+  <link rel="stylesheet" href="Css/style.css">
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <div class="navbar">
+    <a href="#" onclick="showHome()">Home</a>
+    <a href="#" onclick="showAbout()">About</a>
+  </div>
+
+  <!-- HOME SECTION -->
+  <div id="home" class="section">
+    <h1>💖 Happy Valentines Sha 💖</h1>
+
+    <div class="question" id="mainQuestion">
+      Will you Be my valentines?💕
+    </div>
+
+    <img src="image/adorable.jpg" alt="Adorable" class="response-img" id="adorableImg">
+
+    <div class="button-container">
+      <button class="yes" onclick="answerYes()">YES 💕</button>
+      <button class="no" onclick="answerNo()">NO 💔</button>
+    </div>
+
+    <img src="image/heart.jpg" alt="Response" class="response-img" id="responseImg" style="display: none;">
+
+    <div id="response" class="answer"></div>
+
+    <div class="button-container">
+      <button class="about-btn" id="aboutBtn" onclick="showAbout()" style="display: none;">About 🌸</button>
+    </div>
+  </div>
+
+  <!-- ABOUT SECTION -->
+  <div id="about" class="section">
+    <h1>🌸 About MY GF & OUR kILIG MOMENTS🌸</h1>
+    <p>
+      THIS IS A STORY OF LOVE, A JOURNEY FILLED WITH JOY, LAUGHTER, AND UNFORGETTABLE MOMENTS. FROM THE FIRST DATE TO THE FIRST KISS, EVERY STEP OF THE WAY HAS BEEN A BEAUTIFUL ADVENTURE. THIS PAGE CELEBRATES THE MAGIC OF LOVE AND THE SPECIAL BOND SHARED BETWEEN TWO PEOPLE. IT'S A TRIBUTE TO ALL THE MEMORIES CREATED TOGETHER AND THE PROMISE OF MANY MORE TO COME. LOVE IS A JOURNEY WORTH TAKING, AND THIS PAGE IS A TESTAMENT TO THAT BEAUTIFUL EXPERIENCE.
+    </p>
+
+    <div class="grid-container">
+      <div class="grid-item">
+        <img src="image/first date.jpeg" alt="Item 1">
+        <p>tecnically first date natin to, kahit lilibre lang kita, even though I'm not certain kung may gusto din ako sayo nung nilibre kita</p>
+      </div>
+
+      <div class="grid-item">
+        <img src="image/courtship.jpeg" alt="Item 2">
+        <p>eto nmn yung niligawan kita super awkward ng natin lalo na yung answer mo</p>
+      </div>
+
+      <div class="grid-item">
+        <img src="image/first kiss.jpeg" alt="Item 3">
+        <p>Dapat alam mo yung moment nato HEHE, diko na kwento</p>
+      </div>
+
+      <div class="grid-item">
+        <img src="image/sinagot na.jpeg" alt="Item 4">
+        <p>this is one of my best memories with you, kase sinagot mo ako hehe, I LOVE YOu</p>
+      </div>
+
+      <div class="grid-item">
+        <img src="image/fries.jpeg" alt="Item 5">
+        <p>Sinama koto kase favorite mo ay fries, bawas bawasan mona pag fries mo</p>
+      </div>
+
+      <div class="grid-item">
+        <img src="image/valentines.jpeg" alt="Item 6">
+        <p>first time buying a boquete, super nervous but also exciting hehe</p>
+      </div>
+    </div>
+
+    <div class="love-message">
+      <h2>Kung nakita mo na to, ibig sabihin you accepted to be my valentines😏</h2>
+      <p>Thank you for accepting to be my valentines! 💕, I love you always thank you for being part of my life, and wag kana mag parinig hehe, kase wish granted na eme, I'm always here to support you Sha, sabi kona papayag ka, ako na to eh😏 eme hehehe</p>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // Love Quotes Array
+    const loveQuotes = [
+      "Love is not just a feeling, it's a choice we make every day. 💕",
+      "In the middle of difficulty lies opportunity and love. 💖",
+      "Love is the bridge between two hearts. 💝",
+      "Every love story is beautiful, but ours is my favorite. 💗",
+      "Love never fails, it only grows stronger. 💞",
+      "You are my greatest adventure. 💘",
+      "Love is the answer, no matter the question. 💕",
+      "True love never dies, it only grows stronger. 💖"
+    ];
+
+    function showHome() {
+      document.getElementById("home").style.display = "block";
+      document.getElementById("about").style.display = "none";
+    }
+
+    function showAbout() {
+      document.getElementById("home").style.display = "none";
+      document.getElementById("about").style.display = "block";
+    }
+
+    function answerYes() {
+      // Hide initial elements
+      document.getElementById("adorableImg").style.display = "none";
+      document.querySelector(".yes").style.display = "none";
+      document.querySelector(".no").style.display = "none";
+      document.getElementById("mainQuestion").style.display = "none";
+      
+      // Show heart image
+      document.getElementById("responseImg").src = "image/heart.jpg";
+      document.getElementById("responseImg").style.display = "block";
+      
+      // Show response message
+      document.getElementById("response").innerText = "Yay! 💕 That makes me so happy!";
+      
+      // Show about button
+      document.getElementById("aboutBtn").style.display = "block";
+    }
+
+    function answerNo() {
+      // Hide initial elements
+      document.getElementById("adorableImg").style.display = "none";
+      document.querySelector(".yes").style.display = "none";
+      document.querySelector(".no").style.display = "none";
+      
+      // Show crying image
+      document.getElementById("responseImg").src = "image/crying.jpg";
+      document.getElementById("responseImg").style.display = "block";
+      
+      // Update question
+      document.getElementById("mainQuestion").innerText = "Will you give me another chance? 💔";
+      
+      // Change yes button to call answerYesAgain
+      const yesBtn = document.querySelector(".yes");
+      yesBtn.onclick = answerYesAgain;
+      yesBtn.style.display = "block";
+      yesBtn.style.position = "relative";
+      yesBtn.style.left = "0";
+      yesBtn.style.top = "0";
+      
+      // Create and show NO button in different position
+      createMovingNoButton();
+      
+      document.getElementById("response").innerText = "Please? 🥺";
+    }
+
+    function createMovingNoButton() {
+      // Remove old moving NO button if exists
+      const oldMovingBtn = document.getElementById("movingNoBtn");
+      if (oldMovingBtn) {
+        oldMovingBtn.remove();
+      }
+      
+      // Create new NO button
+      const noBtn = document.createElement("button");
+      noBtn.id = "movingNoBtn";
+      noBtn.className = "no";
+      noBtn.innerText = "NO 💔";
+      noBtn.onclick = createMovingNoButton;
+      
+      // Random position
+      const randomLeft = Math.random() * (window.innerWidth - 100);
+      const randomTop = Math.random() * (window.innerHeight - 100);
+      
+      noBtn.style.position = "fixed";
+      noBtn.style.left = randomLeft + "px";
+      noBtn.style.top = randomTop + "px";
+      noBtn.style.zIndex = "1000";
+      
+      document.body.appendChild(noBtn);
+    }
+
+    function answerYesAgain() {
+      // Remove moving NO button if exists
+      const movingBtn = document.getElementById("movingNoBtn");
+      if (movingBtn) {
+        movingBtn.remove();
+      }
+      
+      // Hide crying image
+      document.getElementById("responseImg").style.display = "none";
+      
+      // Show heart image
+      document.getElementById("responseImg").src = "image/OIP (1).webp";
+      document.getElementById("responseImg").style.display = "block";
+      
+      // Hide question and buttons
+      document.getElementById("mainQuestion").style.display = "none";
+      document.querySelector(".yes").style.display = "none";
+      
+      // Update response
+      document.getElementById("response").innerText = "Yay! 💕 alam ko nmn tatangapin mo, ako na to!";
+      
+      // Show about button
+      document.getElementById("aboutBtn").style.display = "block";
+    }
+    // Display random quote
+    function displayQuote() {
+      const randomIndex = Math.floor(Math.random() * loveQuotes.length);
+      document.getElementById("quote").innerText = loveQuotes[randomIndex];
+    }
+
+    // Change quote every 8 seconds
+    setInterval(displayQuote, 8000);
+    // Default page
+    showHome();
+    displayQuote();
+  </script>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="quote" id="quote"></div>
+  </footer>
+
+</body>
+</html>
